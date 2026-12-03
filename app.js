@@ -19,6 +19,8 @@ const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c));
 const show=k=>{bs.forEach(b=>b.disabled=true);if(k!==q.a)bs[k].className="no";bs[q.a].className="ok";el("p","","الإجابة: "+L[q.a]+". "+q.e,c)};
 if(chosen!=null)show(chosen);else bs.forEach((b,i)=>b.onclick=()=>{show(i);onPick(i)});return c}
 async function day(n){const d=days.find(x=>x.day===n);if(!d)return home();const Q=await getDay(d),key="d"+n,ans=mem[key]||(mem[key]={});
+if(mem["f"+n]){m.textContent="";el("h2","","المراجعة الثانية · المجموعة "+n);sheet(Q);
+if(days.some(x=>x.day===n+1))link("#day/"+(n+1),"المجموعة "+(n+1),"b p");link("#final","كل المجموعات المكتملة");return}
 let i=Q.findIndex(q=>ans[q.id]==null);if(i<0)i=0;
 const draw=()=>{m.textContent="";el("h2","","المجموعة "+n);const done=Object.keys(ans).length;
 const pr=el("progress");pr.max=Q.length;pr.value=done;el("div","s","السؤال "+(i+1)+" من "+Q.length+" · أجبت "+done);
@@ -28,6 +30,10 @@ if(i>0)el("button","","السابق").onclick=()=>{i--;draw()};
 if(i===Q.length-1)el("button","p","تم إكمال المهمة").onclick=()=>{const j=Q.findIndex(q=>ans[q.id]==null);if(j<0)return result(n,Q,ans);alert("بقي "+Q.filter(q=>ans[q.id]==null).length+" سؤالًا بلا إجابة. سننتقل إلى أولها.");i=j;draw()};
 el("button","","إنهاء وعرض النتيجة").onclick=()=>result(n,Q,ans);
 el("button","","إعادة هذه المجموعة").onclick=()=>{Object.keys(ans).forEach(k=>delete ans[k]);save();i=0;draw()}};draw()}
+function sheet(Q){Q.forEach((q,i)=>{const c=el("div","c");el("p","",(i+1)+". "+q.q,c);
+q.o.forEach((o,k)=>el("div",k===q.a?"o ok":"o",L[k]+") "+o+(k===q.a?" ✔":""),c))})}
+async function final(){const done=days.filter(d=>mem["f"+d.day]),all=await Promise.all(done.map(getDay));if(location.hash!=="#final")return;m.textContent="";el("h2","","المراجعة الثانية");
+if(!done.length)el("p","","تظهر هنا المجموعات بعد إكمالها.");done.forEach((d,j)=>{el("h3","","المجموعة "+d.day);sheet(all[j])})}
 function result(n,Q,ans){m.textContent="";const done=Q.filter(q=>ans[q.id]!=null),ok=done.filter(q=>ans[q.id]===q.a);
 const all=done.length===Q.length;if(all){mem["f"+n]=1;save()}
 el("h2","",all?"✅ تم إكمال المهمة · المجموعة "+n:"نتيجة المجموعة "+n);el("p","","الصحيح "+ok.length+" من "+Q.length+" ("+Math.round(ok.length/Q.length*100)+"%) · الخطأ "+(done.length-ok.length)+" · لم تُجب "+(Q.length-done.length));
@@ -54,6 +60,6 @@ const t=el("table");[["المجال","المعايير","الوزن"],["نظري
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
 el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
 async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
-try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
+try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="final")await final();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
