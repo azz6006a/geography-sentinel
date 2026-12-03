@@ -12,7 +12,7 @@ if(!last){el("p","","الموقع قيد التجهيز. ستظهر المجمو
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
 el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
-link("#day/"+cur.day,(mem["f"+cur.day]?"راجع المجموعة ":"ابدأ المجموعة ")+cur.day,"b p");el("h3","","جميع المجموعات");
+link("#day/"+cur.day,(mem["f"+cur.day]?"راجع المجموعة ":"ابدأ المجموعة ")+cur.day,"b p");if(four())link("#exam","المهمة التالية: اختبار 88 سؤالًا","b p");el("h3","","جميع المجموعات");
 [...days].reverse().forEach(d=>{const a=Object.values(mem["d"+d.day]||{});link("#day/"+d.day,"المجموعة "+d.day+(mem["f"+d.day]?" ✅":"")+" · أجبت "+a.length+" من "+d.count)})}
 function card(q,chosen,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
 const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c));
@@ -34,6 +34,33 @@ function sheet(Q){Q.forEach((q,i)=>{const c=el("div","c");el("p","",(i+1)+". "+q
 q.o.forEach((o,k)=>el("div",k===q.a?"o ok":"o",L[k]+") "+o+(k===q.a?" ✔":""),c))})}
 async function final(){const done=days.filter(d=>mem["f"+d.day]),all=await Promise.all(done.map(getDay));if(location.hash!=="#final")return;m.textContent="";el("h2","","المراجعة الثانية");
 if(!done.length)el("p","","تظهر هنا المجموعات بعد إكمالها.");done.forEach((d,j)=>{el("h3","","المجموعة "+d.day);sheet(all[j])})}
+// الاختبار: 88 سؤالًا من المجموعات الأربع الأولى، بتوزيع الدليل
+const DOM=[["نظريات الجغرافيا",1,1,4,4],["الطبيعية",2,7,21,18],["البشرية",8,12,22,19],["الخرائط ونظم المعلومات",13,14,10,9],["الإقليمية",15,18,20,18],["المهارات وطرق التدريس",19,23,23,20]];
+const domOf=q=>DOM.findIndex(x=>q.st>=x[1]&&q.st<=x[2]);
+const four=()=>[1,2,3,4].every(n=>mem["f"+n]&&days.some(d=>d.day===n));
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+async function exam(){const done=four(),Q=done?(await Promise.all(days.filter(d=>d.day<=4).map(getDay))).flat():[];
+if(location.hash!=="#exam")return;m.textContent="";el("h2","","الاختبار");
+if(!done){el("p","","يفتح الاختبار بعد إكمال المجموعات الأربع الأولى (200 سؤال). أكملت منها: "+[1,2,3,4].filter(n=>mem["f"+n]).length+" من 4.");return}
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const start=()=>{const pick=DOM.flatMap((x,k)=>mix(Q.filter(q=>domOf(q)===k)).slice(0,x[4]));
+mem.t={i:0,ans:[],items:mix(pick).map(q=>{let o;do o=mix([0,1,2,3]);while(o.indexOf(q.a)===q.a);return [q.id,o]})};save();draw()};
+const draw=()=>{m.textContent="";scrollTo(0,0);const t=mem.t,N=t.items.length;
+if(t.i>=N){el("h2","","نتيجة الاختبار");const r=DOM.map(()=>[0,0]);t.items.forEach(([id],j)=>{const q=byId[id],k=domOf(q);r[k][1]++;if(t.ans[j]===q.a)r[k][0]++});
+const ok=r.reduce((s,x)=>s+x[0],0),score=DOM.reduce((s,x,k)=>s+(r[k][1]?x[3]*r[k][0]/r[k][1]:0),0);
+el("h3","","درجتك حسب أوزان الدليل: "+score.toFixed(1)+" من 100");el("p","","الإجابات الصحيحة: "+ok+" من "+N);
+const tb=el("table");[["المجال","الصحيح","الوزن"],...DOM.map((x,k)=>[x[0],r[k][0]+" / "+r[k][1],x[3]+"%"])].forEach(row=>{const tr=el("tr","",null,tb);row.forEach(v=>el("td","",v,tr))});
+el("p","s","درجة تدريبية تقديرية، وليست الدرجة الرسمية لهيئة تقويم التعليم والتدريب.");
+el("button","p","اختبار جديد").onclick=start;return}
+const [id,order]=t.items[t.i],q=byId[id];el("h2","","الاختبار");const pr=el("progress");pr.max=N;pr.value=t.i;el("div","s","السؤال "+(t.i+1)+" من "+N);
+const c=el("div","c");el("p","",q.q,c);let sel=null;
+const bs=order.map((orig,k)=>el("button","",L[k]+") "+q.o[orig],c));
+const nx=el("button","p",t.i===N-1?"إنهاء وعرض الدرجة":"التالي");nx.disabled=true;
+bs.forEach((b,k)=>b.onclick=()=>{sel=order[k];bs.forEach(x=>x.className="");b.className="sel";nx.disabled=false});
+nx.onclick=()=>{t.ans[t.i]=sel;t.i++;save();draw()}};
+if(mem.t&&mem.t.items.every(([id])=>byId[id]))return draw();
+el("p","","88 سؤالًا من الأسئلة المئتين، بأماكن إجابات مختلفة عن المراجعة. لا تظهر الإجابات أثناء الاختبار، ولا يمكن الرجوع للسؤال السابق.");
+el("button","p","ابدأ الاختبار").onclick=start}
 function result(n,Q,ans){m.textContent="";const done=Q.filter(q=>ans[q.id]!=null),ok=done.filter(q=>ans[q.id]===q.a);
 const all=done.length===Q.length;if(all){mem["f"+n]=1;save()}
 el("h2","",all?"✅ تم إكمال المهمة · المجموعة "+n:"نتيجة المجموعة "+n);el("p","","الصحيح "+ok.length+" من "+Q.length+" ("+Math.round(ok.length/Q.length*100)+"%) · الخطأ "+(done.length-ok.length)+" · لم تُجب "+(Q.length-done.length));
@@ -44,6 +71,7 @@ if(weak.length)el("p","","معايير تحتاج مراجعة: "+weak.map(s=>"6
 if(all){const msg=el("p","s","");el("button","b p","حفظتها، أرغب بأسئلة جديدة").onclick=async()=>{
 try{days=await(await fetch("data/index.json",{cache:"no-store"})).json()}catch(e){}
 if(days.some(d=>d.day===n+1))location.hash="day/"+(n+1);else msg.textContent="لا توجد مجموعة جديدة جاهزة الآن. أنت أنهيت كل الأسئلة المنشورة."};m.insertBefore(m.lastChild,msg)}
+if(all&&four())link("#exam","المهمة التالية: اختبار 88 سؤالًا","b p");
 link("#review","مراجعة الأخطاء");link("#home","الرئيسية")}
 async function review(){const all=await Promise.all(days.map(getDay));if(location.hash!=="#review")return;m.textContent="";el("h2","","مراجعة أخطائك");let n=0;
 for(const [j,d] of days.entries()){const a=mem["d"+d.day];if(!a)continue;for(const q of all[j])if(a[q.id]!=null&&a[q.id]!==q.a){n++;
@@ -60,6 +88,6 @@ const t=el("table");[["المجال","المعايير","الوزن"],["نظري
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
 el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
 async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
-try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="final")await final();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
+try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="final")await final();else if(h==="exam")await exam();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
