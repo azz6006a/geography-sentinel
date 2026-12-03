@@ -14,7 +14,7 @@ el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، و�
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
 link("#day/"+cur.day,(mem["f"+cur.day]?"راجع المجموعة ":"ابدأ المجموعة ")+cur.day,"b p");if(four())link("#exam","المهمة التالية: اختبار 88 سؤالًا","b p");el("h3","","جميع المجموعات");
 [...days].reverse().forEach(d=>{const s=mem["s"+d.day]||{},a=mem["d"+d.day]||{},k=mem["f"+d.day]?d.count:Object.keys(s).length;link("#day/"+d.day,"المجموعة "+d.day+(mem["f"+d.day]?" ✅":"")+" · حللت "+k+" من "+d.count)});
-link("#review","أخطائي");link("#exam","الاختبار");link("#refs","المعايير والأوزان")}
+link("#exam","الاختبار");link("#refs","المعايير والأوزان")}
 // لا انتقال قبل اختيار الإجابة الصحيحة؛ first = أول اختيار
 function card(q,first,solved,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
 const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c)),msg=el("p","",null,c);
@@ -94,6 +94,8 @@ const t=el("table");[["المجال","المعايير","الوزن"],["نظري
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
 el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
 async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
+const tab=/^(booklet|final)$/.test(h)?"booklet":h==="review"?"review":h==="videos"?"videos":"home";
+document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="booklet"||h==="final")await booklet();else if(h==="exam")await exam();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
