@@ -80,9 +80,9 @@ if(!n)el("p","","لا توجد أخطاء مسجلة على هذا الجهاز.
 async function videos(){let V=[];try{V=await(await fetch("data/videos.json",{cache:"no-store"})).json()}catch(e){}
 if(location.hash!=="#videos")return;m.textContent="";el("h2","","مقاطع يوتيوب");
 if(!V.length)el("p","","لا توجد مقاطع بعد.");
-V.forEach(v=>{const id=(v.url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||[])[1];const c=el("div","c");el("h3","",v.title,c);
-if(id){const f=el("iframe","v",null,c);f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=v.title;f.loading="lazy";f.allowFullscreen=true;f.allow="encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin"}
-const a=link("https://www.youtube.com/watch?v="+id,"فتح في يوتيوب","s",c);if(!id)a.href=v.url;a.target="_blank";a.rel="noopener"})}
+V.forEach(v=>{const id=(v.url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||[])[1];const list=(v.url.match(/[?&]list=([\w-]+)/)||[])[1];const c=el("div","c");el("h3","",v.title,c);
+if(id||list){const f=el("iframe","v",null,c);f.src="https://www.youtube-nocookie.com/embed/"+(id||"videoseries?list="+list);f.title=v.title;f.loading="lazy";f.allowFullscreen=true;f.allow="encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin"}
+const a=link(v.url,"فتح في يوتيوب","s",c);a.target="_blank";a.rel="noopener"})}
 function refs(){el("h2","","المعايير والأوزان");el("p","","المرجع: دليل المتقدم لاختبار الرخصة المهنية لمعلمي الجغرافيا، 1441هـ/2020م (نسخة تجريبية)، ص6-7.");
 const t=el("table");[["المجال","المعايير","الوزن"],["نظريات الجغرافيا","1","4%"],["الطبيعية","2-7","21%"],["البشرية","8-12","22%"],["الخرائط ونظم المعلومات","13-14","10%"],["الإقليمية","15-18","20%"],["المهارات وطرق التدريس","19-23","23%"]].forEach(x=>{const r=el("tr","",null,t);x.forEach(v=>el("td","",v,r))});
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
