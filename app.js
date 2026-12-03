@@ -7,32 +7,37 @@ let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem)
 function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
 function link(href,text,cls="b",p=m){const a=el("a",cls,text,p);a.href=href;return a}
 async function getDay(d){if(!cache[d.day]){const r=await fetch("data/"+d.file);if(!r.ok)throw Error();cache[d.day]=await r.json()}return cache[d.day]}
-function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1];
-if(!last){el("p","","الموقع قيد التجهيز. سيظهر تحدي اليوم الأول بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
+function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1],cur=days.find(d=>!mem["f"+d.day])||last;
+if(!last){el("p","","الموقع قيد التجهيز. ستظهر المجموعة الأولى بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
 el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
-link("#day/"+last.day,"تحدي اليوم "+last.day,"b p");el("h3","","جميع الأيام");
-[...days].reverse().forEach(d=>{const a=Object.values(mem["d"+d.day]||{});link("#day/"+d.day,"اليوم "+d.day+" · "+d.date+" · أجبت "+a.length+" من "+d.count)})}
+link("#day/"+cur.day,(mem["f"+cur.day]?"راجع المجموعة ":"ابدأ المجموعة ")+cur.day,"b p");el("h3","","جميع المجموعات");
+[...days].reverse().forEach(d=>{const a=Object.values(mem["d"+d.day]||{});link("#day/"+d.day,"المجموعة "+d.day+(mem["f"+d.day]?" ✅":"")+" · أجبت "+a.length+" من "+d.count)})}
 function card(q,chosen,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
 const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c));
 const show=k=>{bs.forEach(b=>b.disabled=true);if(k!==q.a)bs[k].className="no";bs[q.a].className="ok";el("p","","الإجابة: "+L[q.a]+". "+q.e,c)};
 if(chosen!=null)show(chosen);else bs.forEach((b,i)=>b.onclick=()=>{show(i);onPick(i)});return c}
 async function day(n){const d=days.find(x=>x.day===n);if(!d)return home();const Q=await getDay(d),key="d"+n,ans=mem[key]||(mem[key]={});
 let i=Q.findIndex(q=>ans[q.id]==null);if(i<0)i=0;
-const draw=()=>{m.textContent="";el("h2","","اليوم "+n+" · "+d.date);const done=Object.keys(ans).length;
+const draw=()=>{m.textContent="";el("h2","","المجموعة "+n);const done=Object.keys(ans).length;
 const pr=el("progress");pr.max=Q.length;pr.value=done;el("div","s","السؤال "+(i+1)+" من "+Q.length+" · أجبت "+done);
 const q=Q[i];card(q,ans[q.id],k=>{ans[q.id]=k;save();draw()});
 if(i<Q.length-1)el("button","p","التالي").onclick=()=>{i++;draw()};
 if(i>0)el("button","","السابق").onclick=()=>{i--;draw()};
+if(i===Q.length-1)el("button","p","تم إكمال المهمة").onclick=()=>{const j=Q.findIndex(q=>ans[q.id]==null);if(j<0)return result(n,Q,ans);alert("بقي "+Q.filter(q=>ans[q.id]==null).length+" سؤالًا بلا إجابة. سننتقل إلى أولها.");i=j;draw()};
 el("button","","إنهاء وعرض النتيجة").onclick=()=>result(n,Q,ans);
-el("button","","إعادة هذا اليوم").onclick=()=>{Object.keys(ans).forEach(k=>delete ans[k]);save();i=0;draw()}};draw()}
+el("button","","إعادة هذه المجموعة").onclick=()=>{Object.keys(ans).forEach(k=>delete ans[k]);save();i=0;draw()}};draw()}
 function result(n,Q,ans){m.textContent="";const done=Q.filter(q=>ans[q.id]!=null),ok=done.filter(q=>ans[q.id]===q.a);
-el("h2","","نتيجة اليوم "+n);el("p","","الصحيح "+ok.length+" من "+Q.length+" ("+Math.round(ok.length/Q.length*100)+"%) · الخطأ "+(done.length-ok.length)+" · لم تُجب "+(Q.length-done.length));
+const all=done.length===Q.length;if(all){mem["f"+n]=1;save()}
+el("h2","",all?"✅ تم إكمال المهمة · المجموعة "+n:"نتيجة المجموعة "+n);el("p","","الصحيح "+ok.length+" من "+Q.length+" ("+Math.round(ok.length/Q.length*100)+"%) · الخطأ "+(done.length-ok.length)+" · لم تُجب "+(Q.length-done.length));
 const t=el("table");const by={};Q.forEach(q=>{by[q.d]=by[q.d]||[0,0];by[q.d][1]++;if(ans[q.id]===q.a)by[q.d][0]++});
 Object.entries(by).forEach(([k,v])=>{const r=el("tr","",null,t);el("td","",k,r);el("td","",v[0]+" / "+v[1],r)});
 const weak=[...new Set(done.filter(q=>ans[q.id]!==q.a).map(q=>q.st))].sort((a,b)=>a-b);
 if(weak.length)el("p","","معايير تحتاج مراجعة: "+weak.map(s=>"6.12."+s).join("، "));
+if(all){const msg=el("p","s","");el("button","b p","حفظتها، أرغب بأسئلة جديدة").onclick=async()=>{
+try{days=await(await fetch("data/index.json",{cache:"no-store"})).json()}catch(e){}
+if(days.some(d=>d.day===n+1))location.hash="day/"+(n+1);else msg.textContent="لا توجد مجموعة جديدة جاهزة الآن. أنت أنهيت كل الأسئلة المنشورة."};m.insertBefore(m.lastChild,msg)}
 link("#review","مراجعة الأخطاء");link("#home","الرئيسية")}
 async function review(){const all=await Promise.all(days.map(getDay));if(location.hash!=="#review")return;m.textContent="";el("h2","","مراجعة أخطائك");let n=0;
 for(const [j,d] of days.entries()){const a=mem["d"+d.day];if(!a)continue;for(const q of all[j])if(a[q.id]!=null&&a[q.id]!==q.a){n++;
