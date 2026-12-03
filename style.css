@@ -4,3 +4,4 @@ main{max-width:720px;margin:auto;padding:14px}.c{background:#fff;border:1px soli
 button,.b{display:block;width:100%;text-align:right;font:inherit;margin:6px 0;padding:9px 12px;border:1px solid #cfcabd;border-radius:9px;background:#fff;color:inherit;text-decoration:none;cursor:pointer}
 .ok{background:#dff2e4;border-color:#1f7a3f}.no{background:#fbe3e0;border-color:#b3261e}.p{background:#1f6f5c;color:#fff;text-align:center}
 progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #ddd8cc;padding:6px;text-align:right}
+.v{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}

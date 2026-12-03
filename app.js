@@ -43,11 +43,17 @@ async function review(){const all=await Promise.all(days.map(getDay));if(locatio
 for(const [j,d] of days.entries()){const a=mem["d"+d.day];if(!a)continue;for(const q of all[j])if(a[q.id]!=null&&a[q.id]!==q.a){n++;
 const c=card(q,a[q.id]);el("button","","أعد المحاولة",c).onclick=()=>{const x=card(q,null,()=>{});c.replaceWith(x)}}}
 if(!n)el("p","","لا توجد أخطاء مسجلة على هذا الجهاز.")}
+async function videos(){let V=[];try{V=await(await fetch("data/videos.json",{cache:"no-store"})).json()}catch(e){}
+if(location.hash!=="#videos")return;m.textContent="";el("h2","","مقاطع يوتيوب");
+if(!V.length)el("p","","لا توجد مقاطع بعد.");
+V.forEach(v=>{const id=(v.url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||[])[1];const c=el("div","c");el("h3","",v.title,c);
+if(id){const f=el("iframe","v",null,c);f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=v.title;f.loading="lazy";f.allowFullscreen=true;f.allow="encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin"}
+const a=link("https://www.youtube.com/watch?v="+id,"فتح في يوتيوب","s",c);if(!id)a.href=v.url;a.target="_blank";a.rel="noopener"})}
 function refs(){el("h2","","المعايير والأوزان");el("p","","المرجع: دليل المتقدم لاختبار الرخصة المهنية لمعلمي الجغرافيا، 1441هـ/2020م (نسخة تجريبية)، ص6-7.");
 const t=el("table");[["المجال","المعايير","الوزن"],["نظريات الجغرافيا","1","4%"],["الطبيعية","2-7","21%"],["البشرية","8-12","22%"],["الخرائط ونظم المعلومات","13-14","10%"],["الإقليمية","15-18","20%"],["المهارات وطرق التدريس","19-23","23%"]].forEach(x=>{const r=el("tr","",null,t);x.forEach(v=>el("td","",v,r))});
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
 el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
 async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
-try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
+try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
