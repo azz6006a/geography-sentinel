@@ -1,7 +1,20 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;line-height:1.8;background:#f6f5f0;color:#1d2321}
-header{background:#1f6f5c;padding:10px 14px}header a{color:#fff;text-decoration:none;margin-left:16px}header>a{font-weight:700;font-size:1.2rem}nav{display:flex;flex-wrap:wrap}.o{padding:4px 10px;border:1px solid transparent;border-radius:8px}
+header{background:#1f6f5c;padding:10px 14px}header a{color:#fff;text-decoration:none;margin-left:16px}header>a{font-weight:700;font-size:1.2rem}nav{display:flex;flex-wrap:wrap}
 main{max-width:720px;margin:auto;padding:14px}.c{background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:12px;margin:12px 0}.s{font-size:.82rem;color:#667}
 button,.b{display:block;width:100%;text-align:right;font:inherit;margin:6px 0;padding:9px 12px;border:1px solid #cfcabd;border-radius:9px;background:#fff;color:inherit;text-decoration:none;cursor:pointer}
 .ok{background:#dff2e4;border-color:#1f7a3f}.no{background:#fbe3e0;border-color:#b3261e}.p{background:#1f6f5c;color:#fff;text-align:center}.sel{background:#e3eefc;border-color:#2b5fad}button:disabled.p{opacity:.45}
 progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #ddd8cc;padding:6px;text-align:right}
 .v{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
+@media print{header,button,.b{display:none}body{background:#fff}.c{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* الملزمة */
+.book,.cover,.chap{font-family:Amiri,"Traditional Arabic","Noto Naskh Arabic",serif}
+.cover{text-align:center;background:#fffdf6;border:3px double #9a7b36;border-radius:6px;padding:28px 16px;margin:10px 0;font-size:1.2rem;color:#17483c}.cover h2{font-size:1.8rem;line-height:1.7;margin:8px 0}
+.chap{text-align:center;color:#8a6a24;font-size:1.6rem;border-bottom:1px solid #c9b479}
+.book{background:#fffdf6;border:1px solid #e4d9ba;border-radius:6px;padding:4px 16px;font-size:1.4rem;line-height:1.9;color:#1b1b18;box-shadow:0 2px 10px #0000000f}
+.bq{padding:16px 0;border-bottom:1px solid #e4d9ba}.bq:last-child{border:0}
+.bh{display:flex;gap:10px;align-items:flex-start}.bh p{margin:0 0 8px;font-weight:700}
+.num{flex:none;min-width:2.1rem;height:2.1rem;border-radius:50%;background:#17483c;color:#fff;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.book .o{padding:2px 12px}.book .o i{font-style:normal}
+.book .o.ok{color:#0b6b3a;font-weight:700;background:#e6f4e6;border:0;border-radius:6px}.book .o.ok span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+@media print{.book{box-shadow:none;border:0;font-size:15pt}.bq{break-inside:avoid}.cover{break-after:page;padding-top:35vh;height:95vh}}
