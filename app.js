@@ -1,0 +1,47 @@
+"use strict";
+const m=document.getElementById("m"),L=["أ","ب","ج","د"];
+const W={1:4,2:3,3:4,4:5,5:3,6:3,7:3,8:5,9:5,10:4,11:5,12:3,13:6,14:4,15:5,16:4,17:5,18:6,19:3,20:6,21:5,22:5,23:4};
+let days=null,cache={};
+const load=()=>{try{return JSON.parse(localStorage.getItem("gs"))||{}}catch(e){return {}}};
+let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem))}catch(e){}};
+function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
+function link(href,text,cls="b",p=m){const a=el("a",cls,text,p);a.href=href;return a}
+async function getDay(d){if(!cache[d.day]){const r=await fetch("data/"+d.file);if(!r.ok)throw Error();cache[d.day]=await r.json()}return cache[d.day]}
+function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1];
+if(!last){el("p","","الموقع قيد التجهيز. سيظهر تحدي اليوم الأول بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
+el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
+el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
+link("#day/"+last.day,"تحدي اليوم "+last.day,"b p");el("h3","","جميع الأيام");
+[...days].reverse().forEach(d=>{const a=Object.values(mem["d"+d.day]||{});link("#day/"+d.day,"اليوم "+d.day+" · "+d.date+" · أجبت "+a.length+" من "+d.count)})}
+function card(q,chosen,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
+const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c));
+const show=k=>{bs.forEach(b=>b.disabled=true);if(k!==q.a)bs[k].className="no";bs[q.a].className="ok";el("p","","الإجابة: "+L[q.a]+". "+q.e,c)};
+if(chosen!=null)show(chosen);else bs.forEach((b,i)=>b.onclick=()=>{show(i);onPick(i)});return c}
+async function day(n){const d=days.find(x=>x.day===n);if(!d)return home();const Q=await getDay(d),key="d"+n,ans=mem[key]||(mem[key]={});
+let i=Q.findIndex(q=>ans[q.id]==null);if(i<0)i=0;
+const draw=()=>{m.textContent="";el("h2","","اليوم "+n+" · "+d.date);const done=Object.keys(ans).length;
+const pr=el("progress");pr.max=Q.length;pr.value=done;el("div","s","السؤال "+(i+1)+" من "+Q.length+" · أجبت "+done);
+const q=Q[i];card(q,ans[q.id],k=>{ans[q.id]=k;save();draw()});
+if(i<Q.length-1)el("button","p","التالي").onclick=()=>{i++;draw()};
+if(i>0)el("button","","السابق").onclick=()=>{i--;draw()};
+el("button","","إنهاء وعرض النتيجة").onclick=()=>result(n,Q,ans);
+el("button","","إعادة هذا اليوم").onclick=()=>{Object.keys(ans).forEach(k=>delete ans[k]);save();i=0;draw()}};draw()}
+function result(n,Q,ans){m.textContent="";const done=Q.filter(q=>ans[q.id]!=null),ok=done.filter(q=>ans[q.id]===q.a);
+el("h2","","نتيجة اليوم "+n);el("p","","الصحيح "+ok.length+" من "+Q.length+" ("+Math.round(ok.length/Q.length*100)+"%) · الخطأ "+(done.length-ok.length)+" · لم تُجب "+(Q.length-done.length));
+const t=el("table");const by={};Q.forEach(q=>{by[q.d]=by[q.d]||[0,0];by[q.d][1]++;if(ans[q.id]===q.a)by[q.d][0]++});
+Object.entries(by).forEach(([k,v])=>{const r=el("tr","",null,t);el("td","",k,r);el("td","",v[0]+" / "+v[1],r)});
+const weak=[...new Set(done.filter(q=>ans[q.id]!==q.a).map(q=>q.st))].sort((a,b)=>a-b);
+if(weak.length)el("p","","معايير تحتاج مراجعة: "+weak.map(s=>"6.12."+s).join("، "));
+link("#review","مراجعة الأخطاء");link("#home","الرئيسية")}
+async function review(){const all=await Promise.all(days.map(getDay));if(location.hash!=="#review")return;m.textContent="";el("h2","","مراجعة أخطائك");let n=0;
+for(const [j,d] of days.entries()){const a=mem["d"+d.day];if(!a)continue;for(const q of all[j])if(a[q.id]!=null&&a[q.id]!==q.a){n++;
+const c=card(q,a[q.id]);el("button","","أعد المحاولة",c).onclick=()=>{const x=card(q,null,()=>{});c.replaceWith(x)}}}
+if(!n)el("p","","لا توجد أخطاء مسجلة على هذا الجهاز.")}
+function refs(){el("h2","","المعايير والأوزان");el("p","","المرجع: دليل المتقدم لاختبار الرخصة المهنية لمعلمي الجغرافيا، 1441هـ/2020م (نسخة تجريبية)، ص6-7.");
+const t=el("table");[["المجال","المعايير","الوزن"],["نظريات الجغرافيا","1","4%"],["الطبيعية","2-7","21%"],["البشرية","8-12","22%"],["الخرائط ونظم المعلومات","13-14","10%"],["الإقليمية","15-18","20%"],["المهارات وطرق التدريس","19-23","23%"]].forEach(x=>{const r=el("tr","",null,t);x.forEach(v=>el("td","",v,r))});
+el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
+el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
+async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
+try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
+addEventListener("hashchange",route);
+fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
