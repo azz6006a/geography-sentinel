@@ -35,8 +35,8 @@ if(i>0)el("button","","السابق").onclick=()=>{i--;draw()};
 if(i===Q.length-1)el("button","p","تم إكمال المهمة").onclick=()=>{const j=Q.findIndex(q=>!ok(q));if(j<0)return result(n,Q,ans);alert("بقي "+Q.filter(q=>!ok(q)).length+" سؤالًا بلا حل صحيح. سننتقل إلى أولها.");i=j;draw()};
 el("button","","إنهاء وعرض النتيجة").onclick=()=>result(n,Q,ans);
 el("button","","إعادة هذه المجموعة").onclick=()=>{[ans,sol].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));save();i=0;draw()}};draw()}
-function sheet(Q){const book=el("div","book");Q.forEach((q,i)=>{const c=el("section","bq",null,book),h=el("div","bh",null,c);el("span","num",i+1,h);el("p","",q.q,h);
-q.o.forEach((o,k)=>{const r=el("div",k===q.a?"o ok":"o",null,c);el("b","",L[k]+") ",r);el("span","",o,r);if(k===q.a)el("i",""," ✔",r)})})}
+function sheet(Q){const book=el("div","book");Q.forEach((q,i)=>{const c=el("section","bq",null,book),h=el("div","bh",null,c);el("span","num","السؤال "+(i+1),h);el("p","",q.q,h);
+q.o.forEach((o,k)=>{const r=el("div",k===q.a?"o ok":"o",null,c);el("b","",L[k]+") ",r);el("span","",o,r);if(k===q.a)el("i",""," ✔",r)});if(i<Q.length-1)el("div","orn","❖",book).setAttribute("aria-hidden","true")})}
 async function booklet(){const all=await Promise.all(days.map(getDay));if(!/^#(booklet|final)$/.test(location.hash))return;m.textContent="";const cv=el("div","cover");el("div","","راصد الجغرافيا",cv);el("h2","","ملزمة الرخصة المهنية في الجغرافيا",cv);el("div","",days.reduce((a,d)=>a+d.count,0)+" سؤالًا تدريبيًّا مع الإجابة الصحيحة",cv);
 if(!days.length)return void el("p","","لا توجد أسئلة منشورة بعد.");
 el("button","p","طباعة أو حفظ PDF").onclick=()=>print();days.forEach((d,j)=>{el("h3","chap","المجموعة "+d.day);sheet(all[j])})}
