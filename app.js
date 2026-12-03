@@ -10,6 +10,7 @@ async function getDay(d){if(!cache[d.day]){const r=await fetch("data/"+d.file);i
 function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1];
 if(!last){el("p","","الموقع قيد التجهيز. سيظهر تحدي اليوم الأول بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
+el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
 link("#day/"+last.day,"تحدي اليوم "+last.day,"b p");el("h3","","جميع الأيام");
 [...days].reverse().forEach(d=>{const a=Object.values(mem["d"+d.day]||{});link("#day/"+d.day,"اليوم "+d.day+" · "+d.date+" · أجبت "+a.length+" من "+d.count)})}
