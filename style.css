@@ -19,3 +19,4 @@ progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td
 .book .o{padding:2px 12px}.book .o i{font-style:normal}
 .book .o.ok{color:#0b6b3a;font-weight:700;background:#e6f4e6;border:0;border-radius:6px}.book .o.ok span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 @media print{.book{box-shadow:none;border:0;font-size:15pt}.bq{break-inside:avoid}.cover{break-after:page;padding-top:35vh;height:95vh}}
+.msg{background:#fff6dd;border:1px solid #d4b25c;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:1.15rem;margin-bottom:10px}

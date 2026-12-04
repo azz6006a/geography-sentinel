@@ -7,8 +7,13 @@ let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem)
 function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
 function link(href,text,cls="b",p=m){const a=el("a",cls,text,p);a.href=href;return a}
 async function getDay(d){if(!cache[d.day]){const r=await fetch("data/"+d.file);if(!r.ok)throw Error();cache[d.day]=await r.json()}return cache[d.day]}
+// رسالة تتغير يوميًّا الساعة 5 فجرًا بتوقيت السعودية (02:00 UTC)
+const msgDay=()=>Math.floor((Date.now()-2*36e5)/864e5);
+async function daily(box){try{const M=await(await fetch("data/messages.json")).json();const set=()=>{box.textContent="🌅 "+M[msgDay()%M.length];box.dataset.d=msgDay()};set();
+const t=setInterval(()=>{if(!box.isConnected)clearInterval(t);else if(+box.dataset.d!==msgDay())set()},30000)}catch(e){box.remove()}}
 function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1],cur=days.find(d=>!mem["f"+d.day])||last;
 if(!last){el("p","","الموقع قيد التجهيز. ستظهر المجموعة الأولى بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
+daily(el("div","msg"));
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
 el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
