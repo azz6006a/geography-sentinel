@@ -13,7 +13,6 @@ async function daily(box){try{const M=await(await fetch("data/messages.json")).j
 const t=setInterval(()=>{if(!box.isConnected)clearInterval(t);else if(+box.dataset.d!==msgDay())set()},30000)}catch(e){box.remove()}}
 function home(){const total=days.reduce((a,d)=>a+d.count,0),last=days[days.length-1],cur=days.find(d=>!mem["f"+d.day])||last;
 if(!last){el("p","","الموقع قيد التجهيز. ستظهر المجموعة الأولى بعد اعتماد أسئلته.");link("#refs","المعايير والأوزان");return}
-daily(el("div","msg"));
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
 el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
@@ -103,4 +102,5 @@ const tab=/^(booklet|final)$/.test(h)?"booklet":h==="review"?"review":h==="video
 document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="booklet"||h==="final")await booklet();else if(h==="exam")await exam();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
+daily(document.getElementById("msg"));
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
