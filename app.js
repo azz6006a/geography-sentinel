@@ -93,14 +93,20 @@ if(!V.length)el("p","","لا توجد مقاطع بعد.");
 V.forEach(v=>{const id=(v.url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||[])[1];const list=(v.url.match(/[?&]list=([\w-]+)/)||[])[1];const c=el("div","c");el("h3","",v.title,c);
 if(id||list){const f=el("iframe","v",null,c);f.src="https://www.youtube-nocookie.com/embed/"+(id||"videoseries?list="+list);f.title=v.title;f.loading="lazy";f.allowFullscreen=true;f.allow="encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin"}
 const a=link(v.url,"فتح في يوتيوب","s",c);a.target="_blank";a.rel="noopener"})}
+async function shawahed(){let S=[];try{S=await(await fetch("data/shawahed.json",{cache:"no-store"})).json()}catch(e){}
+if(location.hash!=="#shawahed")return;m.textContent="";el("h2","","الشواهد");
+if(!S.length)el("p","","لا توجد ملفات بعد.");
+S.forEach(v=>{const c=el("div","c");el("h3","",v.title,c);el("p","s",v.note||"",c);
+const a=link(v.file,"فتح الملف","b p",c);a.target="_blank";a.rel="noopener";
+const d=link(v.file,"تنزيل","b",c);d.setAttribute("download","")})}
 function refs(){el("h2","","المعايير والأوزان");el("p","","المرجع: دليل المتقدم لاختبار الرخصة المهنية لمعلمي الجغرافيا، 1441هـ/2020م (نسخة تجريبية)، ص6-7.");
 const t=el("table");[["المجال","المعايير","الوزن"],["نظريات الجغرافيا","1","4%"],["الطبيعية","2-7","21%"],["البشرية","8-12","22%"],["الخرائط ونظم المعلومات","13-14","10%"],["الإقليمية","15-18","20%"],["المهارات وطرق التدريس","19-23","23%"]].forEach(x=>{const r=el("tr","",null,t);x.forEach(v=>el("td","",v,r))});
 el("h3","","وزن كل معيار");el("p","",Object.entries(W).map(([k,v])=>"6.12."+k+": "+v+"%").join(" · "));
 el("h3","","تصنيف الأسئلة");el("p","","تدريبي: سؤال جديد كُتب وفق المجالات، وليس سؤالًا رسميًّا.")}
 async function route(){if(days===null)return;const h=location.hash.slice(1);m.textContent="";scrollTo(0,0);
-const tab=/^(booklet|final)$/.test(h)?"booklet":h==="review"?"review":h==="videos"?"videos":"home";
+const tab=/^(booklet|final)$/.test(h)?"booklet":h==="review"?"review":h==="videos"?"videos":h==="shawahed"?"shawahed":"home";
 document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="booklet"||h==="final")await booklet();else if(h==="exam")await exam();else if(h==="videos")await videos();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
+try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="booklet"||h==="final")await booklet();else if(h==="exam")await exam();else if(h==="videos")await videos();else if(h==="shawahed")await shawahed();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 daily(document.getElementById("msg"));
 fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
