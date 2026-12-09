@@ -1,1 +1,20 @@
-[{"day": 1, "date": "2026-12-03", "file": "day-001.json", "count": 50}]
+[
+{
+"day": 1,
+"date": "2026-12-03",
+"file": "day-001.json",
+"count": 50
+},
+{
+"day": 2,
+"date": "2026-12-09",
+"file": "day-002.json",
+"count": 50
+},
+{
+"day": 3,
+"date": "2026-12-09",
+"file": "day-003.json",
+"count": 50
+}
+]
