@@ -1,7 +1,7 @@
 "use strict";
 const m=document.getElementById("m"),L=["أ","ب","ج","د"];
 const W={1:4,2:3,3:4,4:5,5:3,6:3,7:3,8:5,9:5,10:4,11:5,12:3,13:6,14:4,15:5,16:4,17:5,18:6,19:3,20:6,21:5,22:5,23:4};
-let days=null,cache={};
+let days=null,cache={};const avail=x=>x.filter(d=>d.day===1||mem["f"+(d.day-1)]);
 const load=()=>{try{return JSON.parse(localStorage.getItem("gs"))||{}}catch(e){return {}}};
 let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem))}catch(e){}};
 function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
@@ -79,7 +79,7 @@ Object.entries(by).forEach(([k,v])=>{const r=el("tr","",null,t);el("td","",k,r);
 const weak=[...new Set(done.filter(q=>ans[q.id]!==q.a).map(q=>q.st))].sort((a,b)=>a-b);
 if(weak.length)el("p","","معايير تحتاج مراجعة: "+weak.map(s=>"6.12."+s).join("، "));
 if(all){const msg=el("p","s","");el("button","b p","حفظتها، أرغب بأسئلة جديدة").onclick=async()=>{
-try{days=await(await fetch("data/index.json",{cache:"no-store"})).json()}catch(e){}
+try{days=avail(await(await fetch("data/index.json",{cache:"no-store"})).json())}catch(e){}
 if(days.some(d=>d.day===n+1))location.hash="day/"+(n+1);else msg.textContent="لا توجد مجموعة جديدة جاهزة الآن. أنت أنهيت كل الأسئلة المنشورة."};m.insertBefore(m.lastChild,msg)}
 if(all&&four())link("#exam","المهمة التالية: اختبار 88 سؤالًا","b p");
 link("#review","مراجعة الأخطاء");link("#home","الرئيسية")}
@@ -109,4 +109,4 @@ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+tab?a.setAttribute("a
 try{if(h.startsWith("day/"))await day(+h.slice(4));else if(h==="review")await review();else if(h==="refs")refs();else if(h==="booklet"||h==="final")await booklet();else if(h==="exam")await exam();else if(h==="videos")await videos();else if(h==="shawahed")await shawahed();else home()}catch(e){m.textContent="تعذر تحميل البيانات. حدّث الصفحة."}}
 addEventListener("hashchange",route);
 daily(document.getElementById("msg"));
-fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=x;route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
+fetch("data/index.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{days=avail(x);route()}).catch(()=>m.textContent="تعذر تحميل البيانات.");
