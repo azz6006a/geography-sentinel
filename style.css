@@ -5,7 +5,8 @@ button,.b{display:block;width:100%;text-align:right;font:inherit;margin:6px 0;pa
 .ok{background:#dff2e4;border-color:#1f7a3f}.no{background:#fbe3e0;border-color:#b3261e}.p{background:#1f6f5c;color:#fff;text-align:center}.sel{background:#e3eefc;border-color:#2b5fad}button:disabled.p{opacity:.45}
 progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #ddd8cc;padding:6px;text-align:right}
 .v{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
-@media print{header,button,.b{display:none}body{background:#fff}.c{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.chap{cursor:pointer;user-select:none;padding:10px 0}.hid{display:none}
+@media print{.hid{display:block!important}.chap{cursor:auto}header,button,.b{display:none}body{background:#fff}.c{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* الملزمة */
 .book,.cover,.chap{font-family:"El Messiri","Noto Naskh Arabic",serif}

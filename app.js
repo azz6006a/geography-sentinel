@@ -43,7 +43,7 @@ function sheet(Q){const book=el("div","book");Q.forEach((q,i)=>{const c=el("sect
 q.o.forEach((o,k)=>{const r=el("div",k===q.a?"o ok":"o",null,c);el("b","",L[k]+") ",r);el("span","",o,r);if(k===q.a)el("i",""," ✔",r)});if(i<Q.length-1)el("div","orn","❖",book).setAttribute("aria-hidden","true")})}
 async function booklet(){const all=await Promise.all(days.map(getDay));if(!/^#(booklet|final)$/.test(location.hash))return;m.textContent="";const cv=el("div","cover");el("div","","راصد الجغرافيا",cv);el("h2","","ملزمة الرخصة المهنية في الجغرافيا",cv);el("div","",days.reduce((a,d)=>a+d.count,0)+" سؤالًا تدريبيًّا مع الإجابة الصحيحة",cv);
 if(!days.length)return void el("p","","لا توجد أسئلة منشورة بعد.");
-el("button","p","طباعة أو حفظ PDF").onclick=()=>print();days.forEach((d,j)=>{el("h3","chap","المجموعة "+d.day);sheet(all[j])})}
+el("button","p","طباعة أو حفظ PDF").onclick=()=>print();days.forEach((d,j)=>{const h=el("h3","chap","");h.tabIndex=0;h.setAttribute("role","button");const n0=m.children.length;sheet(all[j]);const parts=[...m.children].slice(n0);const open=j===days.length-1;const set=o=>{h.textContent=(o?"▼ ":"◀ ")+"المجموعة "+d.day+(o?"":" (اضغط للفتح)");h.setAttribute("aria-expanded",o);parts.forEach(x=>x.classList.toggle("hid",!o))};let o=open;set(o);h.onclick=()=>{o=!o;set(o)};h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click()}}})}
 // الاختبار: 88 سؤالًا من المجموعات الأربع الأولى، بتوزيع الدليل
 const DOM=[["نظريات الجغرافيا",1,1,4,4],["الطبيعية",2,7,21,18],["البشرية",8,12,22,19],["الخرائط ونظم المعلومات",13,14,10,9],["الإقليمية",15,18,20,18],["المهارات وطرق التدريس",19,23,23,20]];
 const domOf=q=>DOM.findIndex(x=>q.st>=x[1]&&q.st<=x[2]);
