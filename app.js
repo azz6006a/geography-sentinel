@@ -1,7 +1,7 @@
 "use strict";
 const m=document.getElementById("m"),L=["أ","ب","ج","د"];
 const W={1:4,2:3,3:4,4:5,5:3,6:3,7:3,8:5,9:5,10:4,11:5,12:3,13:6,14:4,15:5,16:4,17:5,18:6,19:3,20:6,21:5,22:5,23:4};
-let days=null,cache={};const avail=x=>x.filter(d=>{if(d.day===1)return true;const p=x.find(y=>y.day===d.day-1);return !!p&&(mem["f"+p.day]||Object.keys(mem["s"+p.day]||{}).length>=p.count)});
+let days=null,cache={};const avail=x=>x.filter(d=>{if(d.day===1)return true;const p=x.find(y=>y.day===d.day-1);return !!p&&(mem["f"+p.day]||Object.keys(mem["s"+p.day]||{}).length>=p.count||Object.keys(mem["d"+p.day]||{}).length>=p.count)});
 const load=()=>{try{return JSON.parse(localStorage.getItem("gs"))||{}}catch(e){return {}}};
 let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem))}catch(e){}};
 function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
