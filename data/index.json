@@ -16,5 +16,11 @@
 "date": "2026-12-09",
 "file": "day-003.json",
 "count": 50
+},
+{
+"day": 4,
+"date": "2026-12-10",
+"file": "day-004.json",
+"count": 50
 }
 ]
