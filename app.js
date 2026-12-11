@@ -1,7 +1,7 @@
 "use strict";
 const m=document.getElementById("m"),L=["أ","ب","ج","د"];
 const W={1:4,2:3,3:4,4:5,5:3,6:3,7:3,8:5,9:5,10:4,11:5,12:3,13:6,14:4,15:5,16:4,17:5,18:6,19:3,20:6,21:5,22:5,23:4};
-let days=null,cache={},allDays=[];const avail=x=>(allDays=x).filter(d=>{if(d.day===1)return true;const p=x.find(y=>y.day===d.day-1);return !!p&&(mem["f"+p.day]||Object.keys(mem["s"+p.day]||{}).length>=p.count||Object.keys(mem["d"+p.day]||{}).length>=p.count)});
+let days=null,cache={},allDays=[];const avail=x=>(allDays=x);
 const load=()=>{try{return JSON.parse(localStorage.getItem("gs"))||{}}catch(e){return {}}};
 let mem=load();const save=()=>{try{localStorage.setItem("gs",JSON.stringify(mem))}catch(e){}};
 function el(t,cls,text,parent=m){const e=document.createElement(t);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
@@ -16,9 +16,8 @@ if(!last){el("p","","الموقع قيد التجهيز. ستظهر المجمو
 el("p","","منصة تدريبية مجانية للاستعداد لاختبار الرخصة المهنية في الجغرافيا. الأسئلة تدريبية وليست من أسئلة هيئة تقويم التعليم والتدريب.");
 el("p","s","تنبيه: راجع الأسئلة مراجع آلي واحد، ولم تمر على لجنة مختصين مستقلة. إن لاحظت خطأ فتحقق من مرجعك.");
 el("p","s","إجمالي الأسئلة المنشورة: "+total+" · تُحفظ نتائجك على هذا الجهاز فقط.");
-if(allDays.length>days.length){const nx=allDays[days.length];el("p","s","🔒 المجموعة "+nx.day+" مقفلة حتى تُنهي المجموعة "+last.day+". نتائجك تُحفظ على هذا المتصفح فقط، فإن كنتِ أنهيتها وضاع التقدم (متصفح آخر أو مسح بيانات) فاضغطي الزر:");el("button","b p","أنهيت المجموعة "+last.day+" · افتحي المجموعة "+nx.day).onclick=()=>{mem["f"+last.day]=1;save();days=avail(allDays);route()}}
 link("#day/"+cur.day,(mem["f"+cur.day]?"راجع المجموعة ":"ابدأ المجموعة ")+cur.day,"b p");if(four())link("#exam","المهمة التالية: اختبار 88 سؤالًا","b p");el("h3","","جميع المجموعات");
-[...days].reverse().forEach(d=>{const s=mem["s"+d.day]||{},a=mem["d"+d.day]||{},k=mem["f"+d.day]?d.count:Object.keys(s).length;link("#day/"+d.day,"المجموعة "+d.day+(mem["f"+d.day]?" ✅":"")+" · حللت "+k+" من "+d.count)});
+[...days].reverse().forEach(d=>{const s=mem["s"+d.day]||{},a=mem["d"+d.day]||{},k=mem["f"+d.day]?d.count:Object.keys(s).length;link("#day/"+d.day,"المجموعة "+d.day+(mem["f"+d.day]?" ✅":"")+" · حللت "+k+" من "+d.count);if(!mem["f"+d.day])el("button","p","اعتماد المجموعة "+d.day+" كمكتملة").onclick=()=>{mem["f"+d.day]=1;save();route()}});
 link("#exam","الاختبار");link("#refs","المعايير والأوزان")}
 // لا انتقال قبل اختيار الإجابة الصحيحة؛ first = أول اختيار
 function card(q,first,solved,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
