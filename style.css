@@ -24,3 +24,4 @@ progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{width:auto;display:inline-block;margin:0;padding:6px 12px;border-radius:99px;font-size:.9rem}
 .key{background:#fff6dc;border-right:4px solid #c9a227;padding:8px 10px;border-radius:6px;font-weight:700}
+.book .key{font-size:1.05rem;margin:8px 0 4px;line-height:1.6}

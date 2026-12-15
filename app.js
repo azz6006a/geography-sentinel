@@ -23,7 +23,7 @@ link("#exam","الاختبار");link("#refs","المعايير والأوزان
 function card(q,first,solved,onPick){const c=el("div","c");el("div","s",q.d+" · معيار 6.12."+q.st+" · "+q.lv+" · "+q.source,c);el("p","",q.q,c);
 const bs=q.o.map((o,i)=>el("button","",L[i]+") "+o,c)),msg=el("p","",null,c);
 const wrong=k=>{bs[k].className="no";bs[k].disabled=true;msg.textContent="❌ خطأ، حاول مرة أخرى."};
-const right=()=>{bs.forEach(b=>b.disabled=true);bs[q.a].className="ok";msg.textContent="✅ صحيح: "+L[q.a]+". "+q.e};
+const right=()=>{bs.forEach(b=>b.disabled=true);bs[q.a].className="ok";msg.textContent="✅ صحيح: "+L[q.a]+". "+q.e;if(q.k&&!c.querySelector(".key"))el("p","key","🔑 للحفظ: "+q.k,c)};
 if(first!=null&&first!==q.a)wrong(first);if(solved)right();
 else bs.forEach((b,i)=>b.onclick=()=>{const ok=i===q.a;if(ok)right();else wrong(i);onPick(i,ok)});return c}
 async function day(n){const d=days.find(x=>x.day===n);if(!d)return home();const Q=await getDay(d),key="d"+n,ans=mem[key]||(mem[key]={}),sol=mem["s"+n]||(mem["s"+n]={});
@@ -40,7 +40,7 @@ if(i===Q.length-1)el("button","p","تم إكمال المهمة").onclick=()=>{c
 el("button","","إنهاء وعرض النتيجة").onclick=()=>result(n,Q,ans);
 el("button","","إعادة هذه المجموعة").onclick=()=>{[ans,sol].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));save();i=0;draw()}};draw()}
 function sheet(Q){const book=el("div","book");Q.forEach((q,i)=>{const c=el("section","bq",null,book),h=el("div","bh",null,c);el("span","num","السؤال "+(i+1),h);el("p","",q.q,h);
-q.o.forEach((o,k)=>{const r=el("div",k===q.a?"o ok":"o",null,c);el("b","",L[k]+") ",r);el("span","",o,r);if(k===q.a)el("i",""," ✔",r)});if(i<Q.length-1)el("div","orn","❖",book).setAttribute("aria-hidden","true")})}
+q.o.forEach((o,k)=>{const r=el("div",k===q.a?"o ok":"o",null,c);el("b","",L[k]+") ",r);el("span","",o,r);if(k===q.a)el("i",""," ✔",r)});if(q.k)el("p","key","🔑 للحفظ: "+q.k,c);if(i<Q.length-1)el("div","orn","❖",book).setAttribute("aria-hidden","true")})}
 async function booklet(){const all=await Promise.all(days.map(getDay));if(!/^#(booklet|final)$/.test(location.hash))return;m.textContent="";const cv=el("div","cover");el("div","","راصد الجغرافيا",cv);el("h2","","ملزمة الرخصة المهنية في الجغرافيا",cv);el("div","",days.reduce((a,d)=>a+d.count,0)+" سؤالًا تدريبيًّا مع الإجابة الصحيحة",cv);
 if(!days.length)return void el("p","","لا توجد أسئلة منشورة بعد.");
 el("button","p","طباعة أو حفظ PDF").onclick=()=>print();days.forEach((d,j)=>{const h=el("h3","chap","");h.tabIndex=0;h.setAttribute("role","button");const n0=m.children.length;sheet(all[j]);const parts=[...m.children].slice(n0);const open=j===days.length-1;const set=o=>{h.textContent=(o?"▼ ":"◀ ")+"المجموعة "+d.day+(o?"":" (اضغط للفتح)");h.setAttribute("aria-expanded",o);parts.forEach(x=>x.classList.toggle("hid",!o))};let o=open;set(o);h.onclick=()=>{o=!o;set(o)};h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click()}}})}
