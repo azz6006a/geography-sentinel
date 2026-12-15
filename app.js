@@ -101,10 +101,10 @@ const a=link(v.file,"فتح الملف","b p",c);a.target="_blank";a.rel="noopen
 const d=link(v.file,"تنزيل","b",c);d.setAttribute("download","")})}
 async function theories(){let T=[];try{T=await(await fetch("data/theories.json",{cache:"no-store"})).json()}catch(e){}
 if(location.hash!=="#theories")return;m.textContent="";el("h2","","النظريات الجغرافية ("+T.length+")");
-el("p","s","مجموعة نظريات تخص الجغرافيا مرتبة بحسب الفرع. المعلومات مختصرة بصياغة تدريبية، فتحقق من مرجعك المعتمد.");
+el("p","s","مجموعة نظريات تخص الجغرافيا مرتبة بحسب الفرع. المعلومات مبسّطة للفهم والحفظ، وتحت كل نظرية سطر «للحفظ». تحقق من مرجعك المعتمد.");
 const br=["الكل",...new Set(T.map(t=>t.branch))];const bar=el("div","chips"),list=el("div");
 const show=b=>{list.textContent="";[...bar.children].forEach(x=>x.classList.toggle("sel",x.dataset.b===b));
-T.filter(t=>b==="الكل"||t.branch===b).forEach(t=>{const c=el("div","c",null,list);el("div","s",t.branch+" · "+t.when,c);el("h3","",t.n+". "+t.name,c);el("p","","صاحبها: "+t.who,c);el("p","",t.idea,c)})};
+T.filter(t=>b==="الكل"||t.branch===b).forEach(t=>{const c=el("div","c",null,list);el("div","s",t.branch+" · "+t.when,c);el("h3","",t.n+". "+t.name,c);el("p","","صاحبها: "+t.who,c);el("p","",t.idea,c);el("p","key","🔑 للحفظ: "+t.key,c)})};
 br.forEach(b=>{const x=el("button","",b+(b==="الكل"?"":" ("+T.filter(t=>t.branch===b).length+")"),bar);x.dataset.b=b;x.onclick=()=>show(b)});m.appendChild(list);show("الكل")}
 function refs(){el("h2","","المعايير والأوزان");el("p","","المرجع: دليل المتقدم لاختبار الرخصة المهنية لمعلمي الجغرافيا، 1441هـ/2020م (نسخة تجريبية)، ص6-7.");
 const t=el("table");[["المجال","المعايير","الوزن"],["نظريات الجغرافيا","1","4%"],["الطبيعية","2-7","21%"],["البشرية","8-12","22%"],["الخرائط ونظم المعلومات","13-14","10%"],["الإقليمية","15-18","20%"],["المهارات وطرق التدريس","19-23","23%"]].forEach(x=>{const r=el("tr","",null,t);x.forEach(v=>el("td","",v,r))});

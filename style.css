@@ -23,3 +23,4 @@ progress{width:100%}table{width:100%;border-collapse:collapse;background:#fff}td
 .msg{background:#fff6dd;border:1px solid #d4b25c;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:1.15rem;margin:12px auto 0;max-width:692px;width:calc(100% - 28px)}.msg:empty{display:none}@media print{.msg{display:none}}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{width:auto;display:inline-block;margin:0;padding:6px 12px;border-radius:99px;font-size:.9rem}
+.key{background:#fff6dc;border-right:4px solid #c9a227;padding:8px 10px;border-radius:6px;font-weight:700}
