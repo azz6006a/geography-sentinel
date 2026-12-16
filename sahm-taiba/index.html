@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة سهم طيبة للإدارة</title>
+<meta name="claude:search" content="الموقع التعريفي لمنصة سهم طيبة للإدارة: منصة عربية للخدمات الإدارية والتعليمية والتقنية يقودها قائد تنفيذي ذكي. يعرض الخدمات بالقطاعات الأربعة، وطريقة العمل، والتزامات الخصوصية، ومرحلة التطوير الحالية. تصميم بالأخضر العميق والذهبي ومشهد هندسي مجرد مستوحى من المدينة المنورة.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.0.20/arabic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.0.20/arabic-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.0.20/arabic-700.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ea,#0b1511);--card:light-dark(#ffffff,#12211b);--ink:light-dark(#10231b,#ecf2ee);--mute:light-dark(#4d6157,#9fb3a8);
+--line:light-dark(#dfe6df,#22382f);--green:#0f5a3c;--deep:#0b3d2a;--gold:#c9a24a;--goldl:#e7c878;--mint:light-dark(#e3efe7,#163027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.lead{color:var(--mute);max-width:62ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px}
+.btn.p{background:var(--gold);color:#13241c}
+.btn.s{border-color:color-mix(in srgb,var(--goldl) 55%,transparent);color:#f4ead0}
+.btn:focus-visible,.tab:focus-visible,.menu:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+
+/* الترويسة */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#eef4f0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:18px;display:block;line-height:1.2}.brand small{color:#bcd0c4;font-size:12.5px}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:#d7e4dc}.links a:hover{color:var(--goldl)}
+.menu{display:none;background:none;border:1px solid #3c6a55;color:#eef4f0;border-radius:10px;min-height:44px;padding:0 14px;font:inherit}
+@media(max-width:860px){.links{display:none;position:absolute;inset-inline:0;top:64px;background:var(--deep);flex-direction:column;gap:0;padding:8px max(5vw,16px) 16px}
+.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid #1f5640}.menu{display:inline-flex;align-items:center}}
+
+/* البطل */
+.hero{background:linear-gradient(180deg,var(--deep),#0f4a33 70%,#145a3e);color:#eef4f0;position:relative;overflow:hidden;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:700;color:#fff}
+.hero h1 span{color:var(--goldl)}
+.hero .lead{color:#cfe0d6;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.htext{padding-bottom:clamp(36px,6vw,90px)}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:#f1dca0;border:1px solid #6f6a3c;border-radius:99px;padding:4px 12px;margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--goldl);display:inline-block}
+.scene{display:block;width:100%;height:auto;margin-top:12px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.htext{padding-bottom:8px}}
+
+/* أرقام */
+.facts{background:var(--card);border-bottom:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fact b{display:block;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--green)}
+:root[data-theme=dark] .fact b{color:var(--goldl)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:var(--goldl)}}
+.fact span{color:var(--mute);font-size:14.5px}
+.src{color:var(--mute);font-size:13px;margin-top:16px}
+@media(max-width:700px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* الخدمات */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.tab{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.sector{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.sector .intro p{color:var(--mute);margin-top:10px}
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.svc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.svc h3{font-size:16.5px}.svc p{color:var(--mute);font-size:14.5px;margin-top:4px}
+.tag{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 10px;margin-top:8px;border:1px solid var(--line);color:var(--mute)}
+.tag.live{border-color:var(--gold);color:light-dark(#7a5d12,var(--goldl))}
+@media(max-width:860px){.sector{grid-template-columns:1fr}}
+@media(max-width:560px){.svcs{grid-template-columns:1fr}}
+
+/* كيف نعمل */
+.how{background:var(--mint)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:10px}
+.step.owner{background:var(--deep);color:#eef4f0;border-color:var(--deep)}.step.owner::before{background:var(--gold);color:#13241c}
+.step p{color:var(--mute);font-size:14.5px;margin-top:6px}.step.owner p{color:#c6d8ce}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* سهم */
+.sahm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.list{list-style:none;padding:0;margin:16px 0 0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.list li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--green);margin-top:9px;transform:rotate(45deg)}
+.list.no li::before{background:none;border:2px solid #b4553f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+@media(max-width:860px){.sahm{grid-template-columns:1fr}}
+
+/* الاستوديو */
+.studio{background:linear-gradient(135deg,#0b3d2a,#123f30);color:#eef4f0}
+.studio .lead{color:#c6d8ce}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frame{aspect-ratio:9/16;border-radius:14px;background:linear-gradient(160deg,#1a5a41,#0b2e21);border:1px solid #2f6b52;display:flex;align-items:flex-end;padding:10px;font-size:13px;color:#f1dca0}
+.frame:nth-child(2){aspect-ratio:9/16;transform:translateY(-14px);background:linear-gradient(160deg,#c9a24a,#7a5d12);color:#13241c;font-weight:600}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+
+/* الخصوصية */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcard h3{font-size:17px}.pcard p{color:var(--mute);font-size:14.5px;margin-top:6px}
+@media(max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+
+/* المراحل */
+.road{margin-top:26px;display:grid;gap:12px}
+.ph{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.ph small{color:var(--mute);font-size:13.5px;white-space:nowrap}
+@media(max-width:640px){.ph{grid-template-columns:1fr}.ph small{white-space:normal}}
+
+footer{background:var(--deep);color:#c6d8ce;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.note{background:#3a2c0c;color:#f3d48a;text-align:center;font-size:13.5px;padding:8px 16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tw{animation:none!important}}
+.tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="note">المنصة في مرحلة البناء والتجربة. لا تُرفع إليها بيانات حقيقية بعد، وكل ما في نماذجها بيانات وهمية.</div>
+
+<header>
+  <div class="band wrap nav" style="padding-block:0">
+    <a class="brand" href="#top" aria-label="منصة سهم طيبة للإدارة">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f5a3c"/><path d="M20 6l3.5 8.5L32 18l-8.5 3.5L20 30l-3.5-8.5L8 18l8.5-3.5z" fill="none" stroke="#e7c878" stroke-width="1.6"/><path d="M12 28L28 12M28 12h-7M28 12v7" stroke="#e7c878" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      <span><b>سهم طيبة</b><small>منصة الإدارة والخدمات</small></span>
+    </a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">القائمة</button>
+    <nav class="links" id="links">
+      <a href="#services">الخدمات</a><a href="#how">كيف نعمل</a><a href="#sahm">سهم</a><a href="#studio">الاستوديو</a><a href="#privacy">الخصوصية</a><a href="#road">أين وصلنا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div class="htext">
+      <div class="status"><i></i>نسخة تجريبية قيد البناء</div>
+      <h1>منصة <span>سهم طيبة</span> للإدارة</h1>
+      <p class="lead">خدمات إدارية وتعليمية وتقنية في مكان واحد. يقودها قائد تنفيذي ذكي، وينفذها وكلاء متخصصون، ويراجع أعمالهم فاحصون مستقلون، ويبقى القرار لصاحب الصلاحية.</p>
+      <div class="cta"><a class="btn p" href="#services">استكشف الخدمات</a><a class="btn s" href="#how">كيف نعمل</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 720 460" role="img" aria-label="مشهد هندسي مجرد مستوحى من المدينة المنورة: جبل وقباب ومآذن ونخيل وزخرفة نجمية">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a33" stop-opacity="0"/><stop offset="1" stop-color="#e7c878" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9b6a"/><stop offset="1" stop-color="#145a3e"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d690"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
+        <pattern id="star" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 6l4.6 11.4L38 22l-11.4 4.6L22 38l-4.6-11.4L6 22l11.4-4.6z" fill="none" stroke="#e7c878" stroke-opacity=".16" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="720" height="460" fill="url(#sky)"/>
+      <rect width="720" height="300" fill="url(#star)"/>
+      <circle cx="560" cy="96" r="38" fill="url(#gold)" opacity=".9"/>
+      <circle class="tw" cx="140" cy="60" r="2.4" fill="#e7c878"/><circle class="tw" cx="300" cy="40" r="1.8" fill="#e7c878" style="animation-delay:1.5s"/><circle class="tw" cx="420" cy="80" r="2" fill="#e7c878" style="animation-delay:3s"/>
+      <path d="M0 300 C90 200 170 190 250 250 C310 190 380 170 470 230 C540 190 630 200 720 260 V460 H0z" fill="#16533b" opacity=".85"/>
+      <path d="M0 340 C120 300 220 310 320 330 C440 300 560 300 720 330 V460 H0z" fill="#11452f"/>
+      <g fill="#0c3a27">
+        <rect x="250" y="226" width="300" height="124"/>
+        <rect x="236" y="216" width="18" height="134"/><rect x="546" y="216" width="18" height="134"/>
+      </g>
+      <g fill="#0f4a33">
+        <path d="M262 350 v-56 a18 18 0 0 1 36 0 v56z"/><path d="M314 350 v-56 a18 18 0 0 1 36 0 v56z"/><path d="M450 350 v-56 a18 18 0 0 1 36 0 v56z"/><path d="M502 350 v-56 a18 18 0 0 1 36 0 v56z"/>
+      </g>
+      <path d="M352 226 a48 52 0 0 1 96 0z" fill="url(#dome)"/>
+      <rect x="350" y="222" width="100" height="10" fill="#0c3a27"/>
+      <path d="M400 174 v-16" stroke="url(#gold)" stroke-width="3"/><circle cx="400" cy="154" r="4" fill="#e7c878"/>
+      <g>
+        <rect x="196" y="120" width="16" height="230" fill="#e9e2cf"/><rect x="192" y="166" width="24" height="8" fill="#c9a24a"/><rect x="192" y="240" width="24" height="8" fill="#c9a24a"/><path d="M196 120 l8 -26 l8 26z" fill="#2f9b6a"/>
+        <rect x="588" y="120" width="16" height="230" fill="#e9e2cf"/><rect x="584" y="166" width="24" height="8" fill="#c9a24a"/><rect x="584" y="240" width="24" height="8" fill="#c9a24a"/><path d="M588 120 l8 -26 l8 26z" fill="#2f9b6a"/>
+        <rect x="204" y="120" width="8" height="230" fill="#000" opacity=".12"/><rect x="596" y="120" width="8" height="230" fill="#000" opacity=".12"/>
+      </g>
+      <g fill="#0b3322">
+        <path d="M84 360 v-120 h6 v120z"/><path d="M87 242 c-30 -6 -44 6 -54 18 c18 -8 34 -10 54 -12z M87 242 c28 -10 44 0 56 12 c-18 -6 -36 -8 -56 -6z M87 242 c-14 -20 -34 -24 -48 -22 c18 4 32 12 48 26z M87 242 c10 -22 30 -28 44 -26 c-16 6 -30 14 -44 30z"/>
+        <path d="M660 360 v-100 h6 v100z"/><path d="M663 262 c-26 -6 -40 6 -48 16 c16 -7 30 -9 48 -10z M663 262 c24 -9 38 0 48 10 c-16 -5 -32 -7 -48 -5z M663 262 c-12 -18 -30 -21 -42 -19 c16 4 28 11 42 23z M663 262 c9 -19 26 -24 38 -22 c-14 5 -26 12 -38 26z"/>
+      </g>
+      <path d="M0 360 H720 V460 H0z" fill="#0b3322"/>
+      <g transform="translate(400 300)">
+        <rect x="-150" y="0" width="300" height="140" rx="16" fill="#0e1c17" stroke="#2c5a46"/>
+        <text x="130" y="30" fill="#e7c878" font-size="15" font-weight="700" direction="rtl" text-anchor="start" font-family="IBM Plex Sans Arabic,Tahoma">غرفة القيادة</text>
+        <rect x="-130" y="46" width="80" height="40" rx="8" fill="#16302a"/><rect x="-40" y="46" width="80" height="40" rx="8" fill="#16302a"/><rect x="50" y="46" width="80" height="40" rx="8" fill="#16302a"/>
+        <text x="-90" y="73" fill="#7fe0ae" font-size="17" font-weight="700" text-anchor="middle">136</text><text x="0" y="73" fill="#e7c878" font-size="17" font-weight="700" text-anchor="middle">2</text><text x="90" y="73" fill="#eef4f0" font-size="17" font-weight="700" text-anchor="middle">65</text>
+        <rect x="-130" y="100" width="260" height="8" rx="4" fill="#16302a"/><rect x="-130" y="100" width="170" height="8" rx="4" fill="#2f9b6a"/>
+        <rect x="-130" y="116" width="260" height="8" rx="4" fill="#16302a"/><rect x="-130" y="116" width="90" height="8" rx="4" fill="#c9a24a"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band facts">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fact"><b>4</b><span>قطاعات رئيسية</span></div>
+      <div class="fact"><b>37</b><span>وحدة: إدارات ومراكز</span></div>
+      <div class="fact"><b>65</b><span>وكيلاً مسجلاً، منهم 4 يعملون فعلاً اليوم</span></div>
+      <div class="fact"><b>136</b><span>اختباراً آلياً ناجحاً في النواة البرمجية</span></div>
+    </div>
+    <p class="src">أرقام فعلية من النواة البرمجية للمنصة بتاريخ 16 ديسمبر 2026. والوكيل «المسجل» له مهام وقائد، ولا يُشغَّل إلا بقرار المالك.</p>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>خدمات في أربعة قطاعات</h2>
+    <p class="lead">كل قطاع له قائد تخصصي وإدارات ومراكز. وما وُسم «جرّبناه» يعمل اليوم ببيانات وهمية، والباقي قيد الإعداد.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>من طلبك إلى النتيجة</h2>
+    <p class="lead">لا يصلك عمل لم يراجعه فاحص مستقل، ولا يُعتمد قرار مالي أو تعاقدي أو نشر إلا بموافقة صاحب الصلاحية.</p>
+    <div class="steps">
+      <div class="step"><h3>طلبك</h3><p>تكتب ما تريد بلغتك، بلا نماذج معقدة.</p></div>
+      <div class="step"><h3>سهم يخطط</h3><p>يحدد القطاع والوكلاء، ويقسم العمل ويحدد الأولوية.</p></div>
+      <div class="step"><h3>الوكلاء ينفذون</h3><p>بحث وتحليل وكتابة وتصميم وبرمجة، كلٌّ في تخصصه.</p></div>
+      <div class="step"><h3>فاحص مستقل</h3><p>يراجع العمل بدليل؛ وما يُرفض يعود للتصحيح.</p></div>
+      <div class="step"><h3>سهم يقرر</h3><p>هذا ينفع وهذا لا ينفع، مع السبب، في تقرير واضح.</p></div>
+      <div class="step owner"><h3>موافقتك</h3><p>للمال والعقود والنشر فقط، بضغطة واحدة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sahm">
+  <div class="wrap sahm">
+    <div>
+      <h2>سهم، القائد التنفيذي الذكي</h2>
+      <p class="lead">سهم وكيل ذكاء اصطناعي، وليس موظفاً بشرياً. ينسق القطاعات والوكلاء، ويتابع الإنجاز، ويرفع لمالك المنصة تقريراً كل صباح ومساء.</p>
+      <ul class="list">
+        <li>يحوّل التوجيه إلى خطة ومهام ومسؤولين.</li>
+        <li>يطلب مراجعة مستقلة لكل عمل مهم.</li>
+        <li>يعرض الحالة الحقيقية: منجز، أو متعثر، أو ينتظر قراراً.</li>
+        <li>يكشف الأخطاء والمخاطر ولا يخفيها.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ما لا يفعله سهم أبداً</h3>
+      <ul class="list no">
+        <li>لا يعتمد قراراً مالياً أو تعاقدياً أو قانونياً.</li>
+        <li>لا يتحقق من جودة عمله بنفسه.</li>
+        <li>لا يكشف رقم هوية كاملاً، ولا يأذن لنفسه بذلك.</li>
+        <li>لا يرسل الرقم الكامل خارج المملكة.</li>
+        <li>لا يصف عملاً بأنه مكتمل قبل التحقق منه.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band studio" id="studio">
+  <div class="wrap sgrid">
+    <div>
+      <h2>استوديو سهم للإنتاج</h2>
+      <p class="lead">ارفع فيديو واحداً، فيُحلَّل ويُعاد إنتاجه بمقدمة وخاتمة وهوية وترجمة عربية، بنسخ أفقية وعمودية ومربعة. ثم تُستخرج منه مواد تعليمية وإعلامية.</p>
+      <ul class="list" style="color:#dbe8e0">
+        <li>خط المونتاج مبني ومختبر على مقاطع اختبار.</li>
+        <li>الأصل يُحفظ دون مساس، ولكل إخراج إصدار وبصمة.</li>
+        <li>لا يُنشر محتوى فيه طلاب قبل الموافقات اللازمة.</li>
+      </ul>
+    </div>
+    <div class="reel" aria-hidden="true">
+      <div class="frame">16:9 · المقدمة</div><div class="frame">9:16 · للمنصات</div><div class="frame">1:1 · منشور</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>خصوصيتك محسومة قبل أول ملف</h2>
+    <p class="lead">قرارات اتخذها مالك المنصة في الإصدار 2.0 من دليل البيانات وفي جلسة المراجعة القانونية الأولى. وتُراجَع قانونياً قبل استقبال أي بيانات حقيقية.</p>
+    <div class="pgrid">
+      <div class="pcard"><h3>المنشأة صاحبة القرار</h3><p>المنشأة جهة التحكم في بيانات موظفيها، والمنصة تعالجها بعقد ولأغراضه فقط.</p></div>
+      <div class="pcard"><h3>آخر أربعة أرقام فقط</h3><p>رقم الهوية محجوب في الشاشة، والملفات المصدّرة بلا أرقام إلا بإذن محدد.</p></div>
+      <div class="pcard"><h3>إذن محدود</h3><p>كشف الرقم الكامل بإذن بشري لمهمة وأشخاص بأعيانهم، سبعة أيام على الأكثر.</p></div>
+      <div class="pcard"><h3>لا يغادر المملكة</h3><p>لا يخرج إلى أي مزود خارجي إلا المحجوب، والرقم الكامل لا يخرج أبداً.</p></div>
+      <div class="pcard"><h3>عزل وإتلاف</h3><p>كل منشأة معزولة عن غيرها، وتُتلف بياناتها بعد 30 يوماً من انتهاء العقد.</p></div>
+      <div class="pcard"><h3>سجل لا يُعبث به</h3><p>كل اطلاع وموافقة يُسجَّل في سجل تدقيق محمي يكشف أي تعديل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="road" style="background:var(--mint)">
+  <div class="wrap">
+    <h2>أين وصلنا</h2>
+    <p class="lead">تقدير تقريبي لما بُني ومُرِّر بالاختبار والمراجعة المستقلة في كل مرحلة، وليس وعداً بموعد.</p>
+    <div class="road" id="roadmap"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 منصة سهم طيبة للإدارة</span>
+    <span>نسخة تجريبية. لا تُرفع بيانات حقيقية قبل المراجعة القانونية.</span>
+  </div>
+</footer>
+
+<script>
+{
+const S = [
+  {k:"a", name:"الخدمات الإدارية والمؤسسية", d:"للمنشآت وأصحاب الأعمال: الموظفون والتراخيص والمعاملات والتقارير.", svc:[
+    ["متابعة الإقامات والمستندات","تنبيهات قبل الانتهاء، والأرقام محجوبة.","live"],
+    ["ملف المنشأة","موظفوها ومهامها وأذوناتها في مكان واحد، معزولاً عن غيرها.","live"],
+    ["الخطابات والمعاريض","صياغة رسمية بالعربية من ملخص قصير.",""],
+    ["العقود والاتفاقيات","تحليل البنود ومواعيد التجديد.",""],
+    ["التقارير والإحصاءات","تقارير دورية من بيانات المنشأة.",""],
+    ["Excel والأتمتة الإدارية","تنظيف الجداول وتوحيدها، ومنها التواريخ الهجرية.","live"]]},
+  {k:"b", name:"التعليم والخدمات المدرسية", d:"للمدارس والمعلمين: الإدارة والمحتوى والمبادرات والإعلام المدرسي.", svc:[
+    ["التقارير المدرسية","حضور وإنجازات وشواهد بصيغ جاهزة.",""],
+    ["المحتوى التعليمي","عروض وأوراق عمل واختبارات قصيرة.",""],
+    ["المبادرات والأنشطة","تصميم المبادرة وخطتها وتوثيقها.",""],
+    ["الإعلام المدرسي","أخبار وتقارير مصورة ونشرات رقمية.",""],
+    ["استوديو الإنتاج","مونتاج الفيديو بالعربية بنسخ متعددة.","live"],
+    ["شؤون المعلمين والطلاب","متابعة منظمة بخصوصية مشددة.",""]]},
+  {k:"c", name:"الحلول التقنية والتحول الرقمي", d:"بناء الأنظمة والواجهات والتكاملات، وتشغيلها بأمان.", svc:[
+    ["غرفة القيادة","لوحة واحدة للمؤسسات والمهام والموافقات والسجل.","live"],
+    ["الصلاحيات والدخول الآمن","أدوار دقيقة، وقفل ذكي، وجلسات محمية.","live"],
+    ["التشفير وسجل التدقيق","مفتاح لكل منشأة، وسلسلة بصمات تكشف العبث.","live"],
+    ["تطبيقات الجوال","واجهة عربية متجاوبة.",""],
+    ["التكاملات","ربط بالأنظمة عبر الوسائل الرسمية المتاحة فقط.",""],
+    ["الأتمتة","سير عمل يختصر المهام المتكررة.",""]]},
+  {k:"d", name:"البحث والابتكار والذكاء الاصطناعي", d:"الرصد والبحث وهندسة الوكلاء وتقييم النماذج.", svc:[
+    ["الرصد الحكومي","متابعة المستجدات الرسمية وربطها بمعاملاتك بإذنك.",""],
+    ["أبحاث السوق","دراسة المنافسين واحتياجات المنشآت.",""],
+    ["هيكل الوكلاء","65 وكيلاً مسجلاً بقادتهم ووحداتهم.","live"],
+    ["المراجعة المستقلة","فاحصون يهاجمون الأنظمة ويدققون الوثائق.","live"],
+    ["المعرفة المؤسسية","فهرسة الوثائق والقرارات والبحث فيها.",""],
+    ["مختبر الابتكار","نماذج أولية لأفكار جديدة.",""]]}
+];
+const tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
+tabs.innerHTML = S.map((s,i)=>`<button class="tab" role="tab" id="t-${s.k}" aria-controls="panel" aria-selected="${i===0}">${s.name}</button>`).join("");
+function show(i){
+  const s = S[i];
+  tabs.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected", String(i===j)));
+  panel.innerHTML = `<div class="sector"><div class="intro"><h3>${s.name}</h3><p>${s.d}</p></div><div class="svcs">${
+    s.svc.map(([t,d,l])=>`<div class="svc"><h3>${t}</h3><p>${d}</p><span class="tag ${l}">${l?"جرّبناه ببيانات وهمية":"قيد الإعداد"}</span></div>`).join("")}</div></div>`;
+}
+tabs.querySelectorAll(".tab").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+show(0);
+
+const R = [
+  ["الأساس: البيانات والأمن والسجل والصلاحيات", 90, "مبني ومراجَع في 8 جولات"],
+  ["غرفة القيادة والدخول الآمن", 75, "مبنية، والنشر على الإنترنت لم يُعتمد"],
+  ["الهيكل وأعمال المنصة", 60, "مبني، وأُصلحت ملاحظات المراجعة الأخيرة"],
+  ["خدمات المنشآت", 30, "نماذج تجريبية ببيانات وهمية"],
+  ["الاستوديو", 25, "خط المونتاج مبني ومختبر"],
+  ["التعليم والرصد الحكومي", 5, "في الهيكل والخطة"]
+];
+document.getElementById("roadmap").innerHTML = R.map(([n,v,s])=>`<div class="ph"><h3 style="font-size:16px">${n}</h3><div class="bar" role="img" aria-label="${v}٪ تقريباً"><i style="width:${v}%"></i></div><small>${s}</small></div>`).join("");
+
+const menu = document.getElementById("menu"), links = document.getElementById("links");
+menu.addEventListener("click",()=>{const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", String(o));});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+}
+</script>
+</body>
+</html>
