@@ -50,6 +50,8 @@ main{max-width:1000px;margin:0 auto;padding:28px 18px 40px}
 .group:hover,.group.sel{border-color:var(--gold);box-shadow:0 10px 26px #3b2f1214}
 .group.sel{background:#fffaf0}
 .group .ic{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--g1),var(--g3));color:var(--gold2);display:grid;place-items:center}
+.group .ic.logo{background:#fff;box-shadow:0 6px 16px #0000001f;width:76px;height:76px}.group .ic.logo svg{width:54px;height:54px;stroke:none}
+.card .ask{margin-top:6px;display:block;text-align:center;padding:10px;border-radius:12px;background:#e9f4ee;color:var(--g1);font-weight:700;font-size:13.5px}
 .group b{font-size:18px}.group span{font-size:13px;color:var(--mute)}
 h2{color:var(--g2);font-size:20px;margin:0 0 12px}
 .note{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
@@ -126,31 +128,30 @@ const PUBLIC=[
 ["radar","الرصد الحكومي","المستجدات والإعفاءات الرسمية التي تخصك","soon"],
 ["eye","تحليل المستندات","قراءة المستندات واستخراج حقولها","soon"],
 ["scale","مستشارك القانوني","محامٍ مرخّص متعاون مع المنصة عبر واتساب. الاتفاق والرسوم بينك وبينه مباشرة، والمنصة ليست طرفاً فيه","soon"]];
+const LOGO={school:'<svg viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="28" rx="2" fill="#FFE8B0"/><path d="M6 30L32 12l26 18z" fill="#E4572E"/><rect x="27" y="40" width="10" height="16" rx="2" fill="#2E86DE"/><rect x="15" y="34" width="8" height="8" rx="1.5" fill="#48C9B0"/><rect x="41" y="34" width="8" height="8" rx="1.5" fill="#48C9B0"/><rect x="31" y="3" width="2" height="12" fill="#5D4037"/><path d="M33 3h10l-3 3 3 3H33z" fill="#27AE60"/><circle cx="32" cy="24" r="3" fill="#F5B700"/><rect x="4" y="56" width="56" height="3" rx="1.5" fill="#7CB342"/></svg>',teacher:'<svg viewBox="0 0 64 64"><rect x="8" y="12" width="32" height="42" rx="4" fill="#3F7FE0"/><rect x="12" y="12" width="4" height="42" fill="#2C5FB3"/><rect x="20" y="20" width="14" height="3" rx="1.5" fill="#FFFFFF"/><rect x="20" y="27" width="10" height="3" rx="1.5" fill="#FFFFFF"/><path d="M50 8l6 6-22 22-8 2 2-8z" fill="#F7B731"/><path d="M50 8l6 6-3 3-6-6z" fill="#EB4D4B"/><path d="M28 30l-2 8 8-2z" fill="#FFE0B2"/><circle cx="50" cy="48" r="9" fill="#E74C3C"/><path d="M50 39c1-3 4-4 6-3-1 2-3 3-6 3z" fill="#2ECC71"/></svg>',student:'<svg viewBox="0 0 64 64"><rect x="12" y="40" width="40" height="7" rx="2" fill="#FF7F50"/><rect x="14" y="47" width="36" height="7" rx="2" fill="#26C6DA"/><rect x="10" y="54" width="44" height="6" rx="2" fill="#AB47BC"/><path d="M4 20l28-12 28 12-28 12z" fill="#2D3A8C"/><path d="M16 25v8c6 6 26 6 32 0v-8l-16 7z" fill="#3949AB"/><path d="M58 21v12" stroke="#F5B700" stroke-width="2.5"/><circle cx="58" cy="35" r="3" fill="#F5B700"/><path d="M50 6l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#FFD54F"/></svg>'};
 const EDU={
-school:["المدرسة","الإدارة المدرسية والأنشطة والإعلام","school",[
-["school","الإدارة المدرسية","الخطط التشغيلية ومتابعة مؤشراتها","soon"],
-["star","المبادرات والأنشطة والمسابقات","التخطيط والتوثيق وتقارير الأثر","soon"],
-["mega","النشرة والمجلة المدرسية","من مركز الإعلام والاتصال المدرسي","soon"],
-["film","مونتاج فيديوهات المدرسة","مقدمة وشريط اسم وترجمة ونسخ للمنصات","build"],
-["chart","التقارير المدرسية","لوحات متابعة للإدارة المدرسية","soon"]]],
-teacher:["المعلم والمعلمة","الأداء الوظيفي والمحتوى والتقويم","teach",[
-["doc","الأداء الوظيفي والشواهد","ملف شواهد منظم طوال العام","soon"],
-["book","المحتوى التعليمي","تصميم محتوى مواكب للمناهج","soon"],
-["test","الاختبارات وأدوات التقويم","إعداد الاختبارات وتحليل النتائج","soon"],
-["star","التطوير المهني","تنظيم البرامج والشهادات","soon"]]],
-student:["الطالب والطالبة","المتابعة والإنجازات بخصوصية","cap",[
-["shield","شؤون الطلاب","متابعة الحالات بخصوصية تامة","soon"],
-["trophy","الإنجازات","سجل إنجازات الطالب والطالبة","soon"],
-["book","البحوث والمطويات","مساعدة في إعداد البحوث والمطويات","soon"],
-["users","تقارير ولي الأمر","تقارير دورية واضحة لولي الأمر","soon"]]]};
+school:["المدرسة","مبادرات وتصاميم وخطابات","school",[
+["star","المبادرات المدرسية","فكرة المبادرة وخطتها وتقريرها","soon"],
+["pen","التصاميم المدرسية","شهادات وإعلانات ولوحات بهوية المدرسة","soon"],
+["doc","الخطابات المدرسية","خطابات رسمية جاهزة بصياغة سليمة","soon"],
+["chart","تقارير الأنشطة والفعاليات","توثيق النشاط بالصور والأرقام","soon"]]],
+teacher:["المعلم والمعلمة","ملف الإنجاز والشواهد والشروحات","teach",[
+["doc","ملف الإنجاز","نماذج جاهزة نعبّيها لك بشواهدك","soon"],
+["flag","ملف الشواهد","شواهد الأداء الوظيفي مرتبة حسب البنود","soon"],
+["teach","الشروحات","عروض وشرح دروس جاهزة للحصة","soon"],
+["users","ملفات الطلاب","قوالب الحضور والانصراف ومتابعة الطلاب، وبياناتها تبقى عندك","soon"]]],
+student:["الطالب والطالبة","شرح وتحضير ومطويات","cap",[
+["book","شرح الدرس","شرح مبسط للدرس بطريقة سهلة","soon"],
+["test","الأعمال والمشاريع والبحوث","تحضير العمل أو المشروع أو البحث","soon"],
+["star","المطويات","مطوية مصممة جاهزة للطباعة","soon"]]]};
 const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const card=([i,n,d,s])=>`<div class="card"><div class="ic">${svg(I[i])}</div><b>${n}</b><p>${d}</p><span class="tag ${ST[s][1]}">${ST[s][0]}</span></div>`;
 document.getElementById("g-public").innerHTML=PUBLIC.map(card).join("");
 let sel="school";
 function drawEdu(){
-  document.getElementById("groups").innerHTML=Object.entries(EDU).map(([k,[n,d,i]])=>`<a class="group${k===sel?" sel":""}" href="#/edu/${k}"><div class="ic">${svg(I[i])}</div><b>${n}</b><span>${d}</span></a>`).join("");
+  document.getElementById("groups").innerHTML=Object.entries(EDU).map(([k,[n,d,i]])=>`<a class="group${k===sel?" sel":""}" href="#/edu/${k}"><div class="ic logo">${LOGO[k]}</div><b>${n}</b><span>${d}</span></a>`).join("");
   document.getElementById("g-title").textContent="خدمات "+EDU[sel][0];
-  document.getElementById("g-edu").innerHTML=EDU[sel][3].map(card).join("");
+  document.getElementById("g-edu").innerHTML=EDU[sel][3].map(c=>card(c).replace(/<\/div>$/,`<span class="ask">اطلب عبر واتساب · قريباً</span></div>`)).join("");
 }
 function route(){
   const h=location.hash.replace(/^#\/?/,"").split("/");
